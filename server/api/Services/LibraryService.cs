@@ -8,9 +8,43 @@ namespace api.Services;
 
 public class LibraryService(MyDbContext dbctx) : ILibraryService
 {
+    /*
+    public Task<List<BookDto>> GetBooks()
+    {
+        return dbctx.Books
+            .Include(b => b.Genre)
+            .Include(b => b.Authors)
+            .Select(b => new BookDto(b))
+            .ToListAsync();
+    }
+
     public Task<List<AuthorDto>> GetAuthors()
     {
-        return dbctx.Authors.Select(a => new AuthorDto(a)).ToListAsync();
+        return dbctx.Authors
+            .Include(a => a.Books)
+            .ThenInclude(b => b.Genre)
+            .Select(a => new AuthorDto(a))
+            .ToListAsync();
+    }
+
+    public Task<List<GenreDto>> GetGenres()
+    {
+        return dbctx.Genres
+            .Include(g => g.Books)
+            .ThenInclude(b => b.Authors)
+            .Select(g => new GenreDto(g))
+            .ToListAsync();
+    }
+    */
+
+    public Task<List<AuthorDto>> GetAuthors()
+    {
+        // return dbctx.Authors.Select(a => new AuthorDto(a)).ToListAsync();
+        return dbctx.Authors
+            .Include(a => a.Books)
+            .ThenInclude(b => b.Genre)
+            .Select(a => new AuthorDto(a))
+            .ToListAsync();
     }
     public Task<List<BookDto>> GetBooks()
     {
